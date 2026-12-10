@@ -5,7 +5,19 @@
 </head>
 <body>
 
+    @include('components.navbar')
+
     <h1>Create Student</h1>
+
+    @if($errors->any())
+        <div style="color:red">
+            <ul>
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
     <form action="/students" method="POST">
 
