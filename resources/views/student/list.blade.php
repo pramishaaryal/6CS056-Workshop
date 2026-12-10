@@ -5,6 +5,8 @@
 </head>
 <body>
 
+    @include('components.navbar')
+
     <h1>Students</h1>
 
     @if(session('success'))
