@@ -98,8 +98,12 @@ class StudentAccessTest extends TestCase
 
         $this->actingAs($userTwo)
             ->get(route('students.index'))
+            ->assertOk();
+
+        $this->actingAs($userTwo)
+            ->getJson(route('students.data'))
             ->assertOk()
-            ->assertSee('shared@example.com');
+            ->assertJsonFragment(['email' => 'shared@example.com']);
 
         $this->actingAs($userTwo)
             ->get(route('students.show', $student->id))
@@ -129,8 +133,12 @@ class StudentAccessTest extends TestCase
 
         $this->actingAs($admin)
             ->get(route('students.index'))
+            ->assertOk();
+
+        $this->actingAs($admin)
+            ->getJson(route('students.data'))
             ->assertOk()
-            ->assertSee('admin-student@example.com');
+            ->assertJsonFragment(['email' => 'admin-student@example.com']);
 
         $this->actingAs($admin)
             ->get(route('students.show', $student->id))

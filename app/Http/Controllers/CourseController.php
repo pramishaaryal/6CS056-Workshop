@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\Course\StoreCourseRequest;
 use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Models\Course;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
@@ -20,6 +21,26 @@ class CourseController extends Controller
             : $user->courses()->latest()->get();
 
         return view('course.index', compact('courses'));
+    }
+
+    // Search courses
+    public function search(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $search = $request->query('search', '');
+        $search = is_string($search) ? trim($search) : '';
+
+        $query = $user->role === 'admin'
+            ? Course::query()
+            : $user->courses();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%'.$search.'%');
+        }
+
+        $courses = $query->latest()->get();
+
+        return response()->json($courses);
     }
 
     // Show create form

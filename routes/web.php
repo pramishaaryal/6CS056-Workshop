@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\StudentController;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -39,15 +40,20 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
+    // Course Search
+    Route::get('/courses/search', [CourseController::class, 'search'])
+        ->name('courses.search');
+
     // Course Routes
     Route::resource('courses', CourseController::class);
 
     // Student List
-    Route::get('/students', function () {
-        $students = Student::all();
+    Route::get('/students', [StudentController::class, 'index'])
+        ->name('students.index');
 
-        return view('student.list', compact('students'));
-    })->name('students.index');
+    // Student Data
+    Route::get('/students/data', [StudentController::class, 'data'])
+        ->name('students.data');
 
     // Create Student Form
     Route::get('/students/create', function () {
