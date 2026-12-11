@@ -5,6 +5,8 @@
 </head>
 <body>
 
+    @include('components.navbar')
+
     <h1>Student Details</h1>
 
     <p>

@@ -5,6 +5,8 @@
 </head>
 <body>
 
+    @include('components.navbar')
+
     <h1>Edit Student</h1>
 
     @if($errors->any())
