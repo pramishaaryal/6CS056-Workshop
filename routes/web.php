@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\StudentController;
+use App\Models\Course;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -32,8 +33,16 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
 
     // Dashboard
-    Route::get('/dashboard', function () {
-        return redirect()->route('courses.index');
+    Route::get('/dashboard', function (Request $request) {
+        $user = $request->user();
+
+        $courseCount = $user->role === 'admin'
+            ? Course::count()
+            : $user->courses()->count();
+
+        $studentCount = Student::count();
+
+        return view('dashboard', compact('courseCount', 'studentCount'));
     })->name('dashboard');
 
     // Logout

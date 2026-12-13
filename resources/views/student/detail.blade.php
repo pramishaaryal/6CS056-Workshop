@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Details</title>
+    <title>Student Details - Training Institute</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
@@ -12,7 +12,13 @@
 
     <main class="container container-narrow">
 
-    <h1>Student Details</h1>
+    <div class="page-header">
+        <div>
+            <p class="page-eyebrow">Students</p>
+            <h1 class="page-title">Student Details</h1>
+            <p class="page-subtitle">Full information for this student.</p>
+        </div>
+    </div>
 
     <dl class="detail-list">
         <div class="row"><dt>ID</dt><dd>{{ $student->id }}</dd></div>
@@ -24,12 +30,8 @@
     </dl>
 
     <div class="form-actions">
-        <a class="btn btn-primary" href="/students/{{ $student->id }}/edit">
-            Edit Student
-        </a>
-        <a class="btn btn-secondary" href="/students">
-            Back to Students
-        </a>
+        <a class="btn btn-primary" href="/students/{{ $student->id }}/edit">Edit Student</a>
+        <a class="btn btn-secondary" href="/students">Back to Students</a>
     </div>
 
     </main>

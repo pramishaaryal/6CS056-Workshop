@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Students</title>
+    <title>Students - Training Institute</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
@@ -12,7 +12,16 @@
 
     <main class="container">
 
-    <h1>Students</h1>
+    <div class="page-header">
+        <div>
+            <p class="page-eyebrow">People</p>
+            <h1 class="page-title">Students</h1>
+            <p class="page-subtitle">Search and manage everyone enrolled at the institute.</p>
+        </div>
+        <div class="page-actions">
+            <a class="btn btn-primary" href="/students/create">Create Student</a>
+        </div>
+    </div>
 
     @if(session('success'))
         <div class="alert-success">{{ session('success') }}</div>
@@ -26,12 +35,10 @@
             placeholder="Search students..."
             aria-label="Search students"
         >
-        <a class="btn btn-primary" href="/students/create">Create Student</a>
     </div>
 
     <div class="table-wrap">
     <table>
-
         <thead>
             <tr>
                 <th>ID</th>
@@ -43,13 +50,12 @@
         </thead>
 
         <tbody id="student-table-body"></tbody>
-
     </table>
     </div>
 
     <div class="pagination">
         <button type="button" class="btn btn-secondary" id="student-previous" disabled>Previous</button>
-        <span id="student-page" aria-live="polite">Page 1 of 1</span>
+        <span class="page-info" id="student-page" aria-live="polite">Page 1 of 1</span>
         <button type="button" class="btn btn-secondary" id="student-next" disabled>Next</button>
     </div>
 
@@ -115,15 +121,16 @@
                         + '<td>' + escapeHtml(student.email) + '</td>'
                         + '<td>' + escapeHtml(student.phone) + '</td>'
                         + '<td class="actions">'
+                        + '<span class="row-actions">'
                         + '<a class="btn-view" href="' + studentsUrl + '/' + studentId + '">View</a>'
-                        + ' '
                         + '<a class="btn-edit" href="' + studentsUrl + '/' + studentId + '/edit">Edit</a>'
-                        + ' <form action="' + studentsUrl + '/' + studentId + '"'
+                        + '<form action="' + studentsUrl + '/' + studentId + '"'
                         + ' method="POST">'
                         + '<input type="hidden" name="_token" value="' + escapeHtml(csrfToken) + '">'
                         + '<input type="hidden" name="_method" value="DELETE">'
                         + '<button type="submit" class="btn-delete">Delete</button>'
                         + '</form>'
+                        + '</span>'
                         + '</td>'
                         + '</tr>';
                 }).join('');

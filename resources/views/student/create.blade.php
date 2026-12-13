@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Student</title>
+    <title>Create Student - Training Institute</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
@@ -12,7 +12,13 @@
 
     <main class="container container-narrow">
 
-    <h1>Create Student</h1>
+    <div class="page-header">
+        <div>
+            <p class="page-eyebrow">Students</p>
+            <h1 class="page-title">Create Student</h1>
+            <p class="page-subtitle">Add a new student to the institute records.</p>
+        </div>
+    </div>
 
     @if($errors->any())
         <div class="alert-error">
@@ -26,64 +32,39 @@
 
     <div class="form-card">
     <form action="/students" method="POST">
-
         @csrf
 
-        <div class="form-group">
-            <label for="name">Name</label>
-            <input class="form-control"
-                type="text"
-                id="name"
-                name="name"
-                value="{{ old('name') }}"
-            >
-        </div>
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input class="form-control" type="text" id="name" name="name" value="{{ old('name') }}">
+            </div>
 
-        <div class="form-group">
-            <label for="email">Email</label>
-            <input class="form-control"
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email') }}"
-            >
-        </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input class="form-control" type="email" id="email" name="email" value="{{ old('email') }}">
+            </div>
 
-        <div class="form-group">
-            <label for="phone">Phone</label>
-            <input class="form-control"
-                type="text"
-                id="phone"
-                name="phone"
-                value="{{ old('phone') }}"
-            >
-        </div>
+            <div class="form-group">
+                <label for="phone">Phone</label>
+                <input class="form-control" type="text" id="phone" name="phone" value="{{ old('phone') }}">
+            </div>
 
-        <div class="form-group">
-            <label for="address">Address</label>
-            <textarea class="form-control"
-                id="address"
-                name="address"
-            >{{ old('address') }}</textarea>
-        </div>
+            <div class="form-group">
+                <label for="date_of_birth">Date of Birth</label>
+                <input class="form-control" type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}">
+            </div>
 
-        <div class="form-group">
-            <label for="date_of_birth">Date of Birth</label>
-            <input class="form-control"
-                type="date"
-                id="date_of_birth"
-                name="date_of_birth"
-                value="{{ old('date_of_birth') }}"
-            >
+            <div class="form-group span-2">
+                <label for="address">Address</label>
+                <textarea class="form-control" id="address" name="address">{{ old('address') }}</textarea>
+            </div>
         </div>
 
         <div class="form-actions">
-            <button class="btn btn-primary" type="submit">
-                Create Student
-            </button>
+            <button class="btn btn-primary" type="submit">Create Student</button>
             <a class="btn btn-secondary" href="/students">Back to Students</a>
         </div>
-
     </form>
     </div>
 

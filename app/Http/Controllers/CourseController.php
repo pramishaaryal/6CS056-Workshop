@@ -17,8 +17,8 @@ class CourseController extends Controller
         $user = $request->user();
 
         $courses = $user->role === 'admin'
-            ? Course::latest()->get()
-            : $user->courses()->latest()->get();
+            ? Course::orderBy('id', 'asc')->get()
+            : $user->courses()->orderBy('id', 'asc')->get();
 
         return view('course.index', compact('courses'));
     }
@@ -38,7 +38,7 @@ class CourseController extends Controller
             $query->where('name', 'like', '%'.$search.'%');
         }
 
-        $courses = $query->latest()->get();
+        $courses = $query->orderBy('id', 'asc')->get();
 
         return response()->json($courses);
     }

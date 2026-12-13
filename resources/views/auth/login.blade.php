@@ -10,60 +10,63 @@
 
     @include('components.navbar')
 
-    <main class="container container-narrow">
+    <main class="auth-shell">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1 class="auth-title">Welcome back</h1>
+                <p class="auth-subtitle">Sign in to manage your courses and students.</p>
+            </div>
 
-    <h1>Training Institute Login</h1>
+            @if (session('success'))
+                <div class="alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-    @if (session('success'))
-        <div class="alert-success">
-            {{ session('success') }}
+            @if ($errors->any())
+                <div class="alert-error">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            <form action="{{ route('login') }}" method="POST">
+                @csrf
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input class="form-control"
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input class="form-control"
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Login</button>
+                </div>
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="{{ route('register') }}">Register here</a>
+            </p>
         </div>
-    @endif
-
-    @if ($errors->any())
-        <div class="alert-error">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
-        </div>
-    @endif
-
-    <div class="form-card">
-    <form action="{{ route('login') }}" method="POST">
-        @csrf
-
-        <div class="form-group">
-            <label for="email">Email:</label>
-            <input class="form-control"
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email') }}"
-                required
-            >
-        </div>
-
-        <div class="form-group">
-            <label for="password">Password:</label>
-            <input class="form-control"
-                type="password"
-                id="password"
-                name="password"
-                required
-            >
-        </div>
-
-        <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Login</button>
-        </div>
-    </form>
-    </div>
-
-    <p>
-        Don't have an account?
-        <a class="link-back" href="{{ route('register') }}">Register here</a>
-    </p>
-
     </main>
 
 </body>

@@ -24,8 +24,8 @@ class CourseController extends Controller
         $user = $request->user();
 
         $courses = $user->role === 'admin'
-            ? Course::latest()->get()
-            : $user->courses()->latest()->get();
+            ? Course::orderBy('id', 'asc')->get()
+            : $user->courses()->orderBy('id', 'asc')->get();
 
         return CourseResource::collection($courses);
     }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Courses</title>
+    <title>Courses - Training Institute</title>
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
@@ -12,7 +12,16 @@
 
 <main class="container">
 
-<h1>Courses</h1>
+<div class="page-header">
+    <div>
+        <p class="page-eyebrow">Catalogue</p>
+        <h1 class="page-title">Courses</h1>
+        <p class="page-subtitle">Browse, search, and manage all training courses.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn btn-primary" href="{{ route('courses.create') }}">Add New Course</a>
+    </div>
+</div>
 
 @if(session('success'))
     <div class="alert-success">{{ session('success') }}</div>
@@ -26,7 +35,6 @@
         placeholder="Search by course name..."
         aria-label="Search by course name"
     >
-    <a class="btn btn-primary" href="{{ route('courses.create') }}">Add New Course</a>
 </div>
 
 <div class="table-wrap">
@@ -52,21 +60,26 @@
                 <td>{{ $course->description }}</td>
                 <td>{{ $course->duration }}</td>
                 <td>Rs. {{ number_format($course->fee, 2) }}</td>
-                <td>{{ $course->difficulty }}</td>
-                <td>{{ $course->is_active ? 'Active' : 'Inactive' }}</td>
+                <td><span class="badge">{{ $course->difficulty }}</span></td>
+                <td>
+                    <span class="badge {{ $course->is_active ? 'badge-active' : 'badge-inactive' }}">
+                        {{ $course->is_active ? 'Active' : 'Inactive' }}
+                    </span>
+                </td>
                 <td class="actions">
-                    <a class="btn-view" href="{{ route('courses.show', $course->id) }}">View</a>
-                    <a class="btn-edit" href="{{ route('courses.edit', $course->id) }}">Edit</a>
+                    <span class="row-actions">
+                        <a class="btn-view" href="{{ route('courses.show', $course->id) }}">View</a>
+                        <a class="btn-edit" href="{{ route('courses.edit', $course->id) }}">Edit</a>
 
-                    <form action="{{ route('courses.destroy', $course->id) }}"
-                          method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn-delete"
-                                onclick="return confirm('Delete this course?')">
-                            Delete
-                        </button>
-                    </form>
+                        <form action="{{ route('courses.destroy', $course->id) }}" method="POST">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn-delete"
+                                    onclick="return confirm('Delete this course?')">
+                                Delete
+                            </button>
+                        </form>
+                    </span>
                 </td>
             </tr>
         @empty
@@ -116,6 +129,7 @@
             const isActive = course.is_active === true
                 || course.is_active === 1
                 || course.is_active === '1';
+            const statusClass = isActive ? 'badge badge-active' : 'badge badge-inactive';
 
             return '<tr>'
                 + '<td>' + escapeHtml(course.id) + '</td>'
@@ -123,19 +137,20 @@
                 + '<td>' + escapeHtml(course.description) + '</td>'
                 + '<td>' + escapeHtml(course.duration) + '</td>'
                 + '<td>Rs. ' + formattedFee + '</td>'
-                + '<td>' + escapeHtml(course.difficulty) + '</td>'
-                + '<td>' + (isActive ? 'Active' : 'Inactive') + '</td>'
+                + '<td><span class="badge">' + escapeHtml(course.difficulty) + '</span></td>'
+                + '<td><span class="' + statusClass + '">' + (isActive ? 'Active' : 'Inactive') + '</span></td>'
                 + '<td class="actions">'
+                + '<span class="row-actions">'
                 + '<a class="btn-view" href="' + coursesUrl + '/' + courseId + '">View</a>'
-                + ' '
                 + '<a class="btn-edit" href="' + coursesUrl + '/' + courseId + '/edit">Edit</a>'
-                + ' <form action="' + coursesUrl + '/' + courseId + '"'
+                + '<form action="' + coursesUrl + '/' + courseId + '"'
                 + ' method="POST"'
                 + ' onsubmit="return confirm(\'Delete this course?\')">'
                 + '<input type="hidden" name="_token" value="' + escapeHtml(csrfToken) + '">'
                 + '<input type="hidden" name="_method" value="DELETE">'
                 + '<button type="submit" class="btn-delete">Delete</button>'
                 + '</form>'
+                + '</span>'
                 + '</td>'
                 + '</tr>';
         }
