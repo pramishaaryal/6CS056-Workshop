@@ -1,49 +1,62 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
+
+    @include('components.navbar')
+
+    <main class="container container-narrow">
 
     <h1>Register</h1>
 
     @if ($errors->any())
-        <div style="color:red">
+        <div class="alert-error">
             @foreach ($errors->all() as $error)
                 <p>{{ $error }}</p>
             @endforeach
         </div>
     @endif
 
+    <div class="form-card">
     <form action="{{ route('register') }}" method="POST">
         @csrf
 
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}" required>
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input class="form-control" type="text" id="name" name="name" value="{{ old('name') }}" required>
+        </div>
 
-        <br><br>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input class="form-control" type="email" id="email" name="email" value="{{ old('email') }}" required>
+        </div>
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email') }}" required>
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input class="form-control" type="password" id="password" name="password" required>
+        </div>
 
-        <br><br>
+        <div class="form-group">
+            <label for="password_confirmation">Confirm Password:</label>
+            <input class="form-control" type="password" id="password_confirmation" name="password_confirmation" required>
+        </div>
 
-        <label>Password:</label>
-        <input type="password" name="password" required>
-
-        <br><br>
-
-        <label>Confirm Password:</label>
-        <input type="password" name="password_confirmation" required>
-
-        <br><br>
-
-        <button type="submit">Register</button>
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Register</button>
+        </div>
     </form>
+    </div>
 
     <p>Already have an account?
-        <a href="{{ route('login') }}">Login</a>
+        <a class="link-back" href="{{ route('login') }}">Login</a>
     </p>
+
+    </main>
 
 </body>
 </html>

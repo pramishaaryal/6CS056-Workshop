@@ -1,53 +1,38 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Details</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 
     @include('components.navbar')
 
+    <main class="container container-narrow">
+
     <h1>Student Details</h1>
 
-    <p>
-        <strong>ID:</strong>
-        {{ $student->id }}
-    </p>
+    <dl class="detail-list">
+        <div class="row"><dt>ID</dt><dd>{{ $student->id }}</dd></div>
+        <div class="row"><dt>Name</dt><dd>{{ $student->name }}</dd></div>
+        <div class="row"><dt>Email</dt><dd>{{ $student->email }}</dd></div>
+        <div class="row"><dt>Phone</dt><dd>{{ $student->phone }}</dd></div>
+        <div class="row"><dt>Address</dt><dd>{{ $student->address }}</dd></div>
+        <div class="row"><dt>Date of Birth</dt><dd>{{ $student->date_of_birth }}</dd></div>
+    </dl>
 
-    <p>
-        <strong>Name:</strong>
-        {{ $student->name }}
-    </p>
+    <div class="form-actions">
+        <a class="btn btn-primary" href="/students/{{ $student->id }}/edit">
+            Edit Student
+        </a>
+        <a class="btn btn-secondary" href="/students">
+            Back to Students
+        </a>
+    </div>
 
-    <p>
-        <strong>Email:</strong>
-        {{ $student->email }}
-    </p>
-
-    <p>
-        <strong>Phone:</strong>
-        {{ $student->phone }}
-    </p>
-
-    <p>
-        <strong>Address:</strong>
-        {{ $student->address }}
-    </p>
-
-    <p>
-        <strong>Date of Birth:</strong>
-        {{ $student->date_of_birth }}
-    </p>
-
-    <a href="/students/{{ $student->id }}/edit">
-        Edit Student
-    </a>
-
-    <br><br>
-
-    <a href="/students">
-        Back to Students
-    </a>
+    </main>
 
 </body>
 </html>

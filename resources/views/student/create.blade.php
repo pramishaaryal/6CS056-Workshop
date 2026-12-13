@@ -1,16 +1,21 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Student</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 
     @include('components.navbar')
 
+    <main class="container container-narrow">
+
     <h1>Create Student</h1>
 
     @if($errors->any())
-        <div style="color:red">
+        <div class="alert-error">
             <ul>
                 @foreach($errors->all() as $error)
                     <li>{{ $error }}</li>
@@ -19,13 +24,14 @@
         </div>
     @endif
 
+    <div class="form-card">
     <form action="/students" method="POST">
 
         @csrf
 
-        <div>
+        <div class="form-group">
             <label for="name">Name</label>
-            <input
+            <input class="form-control"
                 type="text"
                 id="name"
                 name="name"
@@ -33,11 +39,9 @@
             >
         </div>
 
-        <br>
-
-        <div>
+        <div class="form-group">
             <label for="email">Email</label>
-            <input
+            <input class="form-control"
                 type="email"
                 id="email"
                 name="email"
@@ -45,11 +49,9 @@
             >
         </div>
 
-        <br>
-
-        <div>
+        <div class="form-group">
             <label for="phone">Phone</label>
-            <input
+            <input class="form-control"
                 type="text"
                 id="phone"
                 name="phone"
@@ -57,21 +59,17 @@
             >
         </div>
 
-        <br>
-
-        <div>
+        <div class="form-group">
             <label for="address">Address</label>
-            <textarea
+            <textarea class="form-control"
                 id="address"
                 name="address"
             >{{ old('address') }}</textarea>
         </div>
 
-        <br>
-
-        <div>
+        <div class="form-group">
             <label for="date_of_birth">Date of Birth</label>
-            <input
+            <input class="form-control"
                 type="date"
                 id="date_of_birth"
                 name="date_of_birth"
@@ -79,17 +77,17 @@
             >
         </div>
 
-        <br>
-
-        <button type="submit">
-            Create Student
-        </button>
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">
+                Create Student
+            </button>
+            <a class="btn btn-secondary" href="/students">Back to Students</a>
+        </div>
 
     </form>
+    </div>
 
-    <br>
-
-    <a href="/students">Back to Students</a>
+    </main>
 
 </body>
 </html>

@@ -1,30 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Courses</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 
 @include('components.navbar')
 
+<main class="container">
+
 <h1>Courses</h1>
 
 @if(session('success'))
-    <p style="color: green">{{ session('success') }}</p>
+    <div class="alert-success">{{ session('success') }}</div>
 @endif
 
-<a href="{{ route('courses.create') }}">Add New Course</a>
-
-<p>
+<div class="toolbar">
     <input
         type="search"
+        class="search-input"
         id="course-search"
         placeholder="Search by course name..."
         aria-label="Search by course name"
     >
-</p>
+    <a class="btn btn-primary" href="{{ route('courses.create') }}">Add New Course</a>
+</div>
 
-<table border="1" cellpadding="10">
+<div class="table-wrap">
+<table>
     <thead>
         <tr>
             <th>ID</th>
@@ -48,17 +54,15 @@
                 <td>Rs. {{ number_format($course->fee, 2) }}</td>
                 <td>{{ $course->difficulty }}</td>
                 <td>{{ $course->is_active ? 'Active' : 'Inactive' }}</td>
-                <td>
-                    <a href="{{ route('courses.show', $course->id) }}">View</a>
-                    |
-                    <a href="{{ route('courses.edit', $course->id) }}">Edit</a>
+                <td class="actions">
+                    <a class="btn-view" href="{{ route('courses.show', $course->id) }}">View</a>
+                    <a class="btn-edit" href="{{ route('courses.edit', $course->id) }}">Edit</a>
 
                     <form action="{{ route('courses.destroy', $course->id) }}"
-                          method="POST"
-                          style="display:inline">
+                          method="POST">
                         @csrf
                         @method('DELETE')
-                        <button type="submit"
+                        <button type="submit" class="btn-delete"
                                 onclick="return confirm('Delete this course?')">
                             Delete
                         </button>
@@ -66,12 +70,15 @@
                 </td>
             </tr>
         @empty
-            <tr>
+            <tr class="empty-row">
                 <td colspan="8">No courses found.</td>
             </tr>
         @endforelse
     </tbody>
 </table>
+</div>
+
+</main>
 
 <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -118,16 +125,16 @@
                 + '<td>Rs. ' + formattedFee + '</td>'
                 + '<td>' + escapeHtml(course.difficulty) + '</td>'
                 + '<td>' + (isActive ? 'Active' : 'Inactive') + '</td>'
-                + '<td>'
-                + '<a href="' + coursesUrl + '/' + courseId + '">View</a>'
-                + ' | '
-                + '<a href="' + coursesUrl + '/' + courseId + '/edit">Edit</a>'
+                + '<td class="actions">'
+                + '<a class="btn-view" href="' + coursesUrl + '/' + courseId + '">View</a>'
+                + ' '
+                + '<a class="btn-edit" href="' + coursesUrl + '/' + courseId + '/edit">Edit</a>'
                 + ' <form action="' + coursesUrl + '/' + courseId + '"'
-                + ' method="POST" style="display:inline"'
+                + ' method="POST"'
                 + ' onsubmit="return confirm(\'Delete this course?\')">'
                 + '<input type="hidden" name="_token" value="' + escapeHtml(csrfToken) + '">'
                 + '<input type="hidden" name="_method" value="DELETE">'
-                + '<button type="submit">Delete</button>'
+                + '<button type="submit" class="btn-delete">Delete</button>'
                 + '</form>'
                 + '</td>'
                 + '</tr>';
@@ -174,7 +181,7 @@
                 }
 
                 if (courses.length === 0) {
-                    courseResults.innerHTML = '<tr><td colspan="8">No courses found.</td></tr>';
+                    courseResults.innerHTML = '<tr class="empty-row"><td colspan="8">No courses found.</td></tr>';
                     return;
                 }
 
@@ -184,7 +191,7 @@
                     return;
                 }
 
-                courseResults.innerHTML = '<tr><td colspan="8">Unable to load courses. Please try again.</td></tr>';
+                courseResults.innerHTML = '<tr class="empty-row"><td colspan="8">Unable to load courses. Please try again.</td></tr>';
                 console.error('Course search error:', error);
             }
         }

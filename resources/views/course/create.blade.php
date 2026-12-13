@@ -1,59 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Course</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 
 @include('components.navbar')
 
+<main class="container container-narrow">
+
 <h1>Create Course</h1>
 
 @if($errors->any())
-    <div style="color:red">
+    <div class="alert-error">
         @foreach($errors->all() as $error)
             <p>{{ $error }}</p>
         @endforeach
     </div>
 @endif
 
+<div class="form-card">
 <form action="{{ route('courses.store') }}" method="POST">
     @csrf
 
-    <label>Course Name</label><br>
-    <input type="text" name="name" value="{{ old('name') }}" required>
-    <br><br>
+    <div class="form-group">
+        <label for="name">Course Name</label>
+        <input class="form-control" type="text" id="name" name="name" value="{{ old('name') }}" required>
+    </div>
 
-    <label>Description</label><br>
-    <textarea name="description">{{ old('description') }}</textarea>
-    <br><br>
+    <div class="form-group">
+        <label for="description">Description</label>
+        <textarea class="form-control" id="description" name="description">{{ old('description') }}</textarea>
+    </div>
 
-    <label>Duration (hours)</label><br>
-    <input type="number" name="duration" min="1" value="{{ old('duration') }}" required>
-    <br><br>
+    <div class="form-group">
+        <label for="duration">Duration (hours)</label>
+        <input class="form-control" type="number" id="duration" name="duration" min="1" value="{{ old('duration') }}" required>
+    </div>
 
-    <label>Fee</label><br>
-    <input type="number" name="fee" step="0.01" min="0" value="{{ old('fee') }}" required>
-    <br><br>
+    <div class="form-group">
+        <label for="fee">Fee</label>
+        <input class="form-control" type="number" id="fee" name="fee" step="0.01" min="0" value="{{ old('fee') }}" required>
+    </div>
 
-    <label>Difficulty</label><br>
-    <select name="difficulty" required>
-        <option value="Easy" {{ old('difficulty') === 'Easy' ? 'selected' : '' }}>Easy</option>
-        <option value="Medium" {{ old('difficulty') === 'Medium' ? 'selected' : '' }}>Medium</option>
-        <option value="Hard" {{ old('difficulty') === 'Hard' ? 'selected' : '' }}>Hard</option>
-    </select>
-    <br><br>
+    <div class="form-group">
+        <label for="difficulty">Difficulty</label>
+        <select class="form-control" id="difficulty" name="difficulty" required>
+            <option value="Easy" {{ old('difficulty') === 'Easy' ? 'selected' : '' }}>Easy</option>
+            <option value="Medium" {{ old('difficulty') === 'Medium' ? 'selected' : '' }}>Medium</option>
+            <option value="Hard" {{ old('difficulty') === 'Hard' ? 'selected' : '' }}>Hard</option>
+        </select>
+    </div>
 
-    <label>
-        <input type="checkbox" name="is_active" value="1" @checked(old('is_active', ! $errors->any()))>
-        Active
-    </label>
-    <br><br>
+    <div class="form-group">
+        <label class="form-check">
+            <input type="checkbox" name="is_active" value="1" @checked(old('is_active', ! $errors->any()))>
+            Active
+        </label>
+    </div>
 
-    <button type="submit">Create Course</button>
+    <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Create Course</button>
+        <a class="btn btn-secondary" href="{{ route('courses.index') }}">Back to Courses</a>
+    </div>
 </form>
+</div>
 
-<a href="{{ route('courses.index') }}">Back to Courses</a>
+</main>
 
 </body>
 </html>

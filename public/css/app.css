@@ -1,0 +1,379 @@
+/* Training Institute - simple shared styles.
+   Plain white background, light grey borders, simple blue buttons.
+   No gradients, animations or heavy shadows (navbar keeps its own style). */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #1f2937;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+}
+
+.container-narrow {
+    max-width: 640px;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 16px;
+    color: #111827;
+}
+
+/* ---------- Buttons and links ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1f2937;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #ffffff;
+    border-color: #d1d5db;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background: #f3f4f6;
+}
+
+.link-back {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.link-back:hover {
+    text-decoration: underline;
+}
+
+/* Small table action buttons */
+.btn-view,
+.btn-edit,
+.btn-delete {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-view:hover,
+.btn-edit:hover {
+    background: #f3f4f6;
+}
+
+.btn-delete {
+    color: #b91c1c;
+    border-color: #d1d5db;
+}
+
+.btn-delete:hover {
+    background: #fef2f2;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions form {
+    display: inline;
+    margin: 0;
+}
+
+/* ---------- Alerts ---------- */
+
+.alert-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+}
+
+.alert-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 0 0 16px;
+}
+
+.alert-error ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.alert-error p {
+    margin: 0;
+}
+
+/* ---------- Toolbar / search ---------- */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.search-input {
+    width: 280px;
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    color: #1f2937;
+}
+
+.search-input:focus {
+    outline: 2px solid #bfdbfe;
+    outline-offset: 0;
+    border-color: #2563eb;
+}
+
+/* ---------- Tables ---------- */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background: #f3f4f6;
+    color: #374151;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+td.actions {
+    white-space: nowrap;
+}
+
+.empty-row td {
+    text-align: center;
+    color: #6b7280;
+    padding: 20px 12px;
+}
+
+/* ---------- Pagination ---------- */
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 14px;
+}
+
+.pagination .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Forms ---------- */
+
+.form-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 20px;
+    background: #ffffff;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #374151;
+}
+
+.form-control {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 14px;
+    background: #ffffff;
+    color: #1f2937;
+}
+
+.form-control:focus {
+    outline: 2px solid #bfdbfe;
+    outline-offset: 0;
+    border-color: #2563eb;
+}
+
+textarea.form-control {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+}
+
+.form-check input {
+    width: auto;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* ---------- Detail pages ---------- */
+
+.detail-list {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    margin: 0 0 20px;
+    overflow: hidden;
+}
+
+.detail-list .row {
+    display: flex;
+    padding: 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.detail-list .row:last-child {
+    border-bottom: none;
+}
+
+.detail-list dt {
+    width: 160px;
+    flex-shrink: 0;
+    font-weight: 600;
+    color: #374151;
+}
+
+.detail-list dd {
+    margin: 0;
+    word-break: break-word;
+}
+
+/* ---------- Home ---------- */
+
+.home-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+    .container {
+        padding: 18px 14px 32px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar .btn {
+        text-align: center;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    th,
+    td {
+        padding: 8px 10px;
+    }
+
+    .detail-list .row {
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .detail-list dt {
+        width: auto;
+    }
+}

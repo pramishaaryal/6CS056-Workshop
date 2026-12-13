@@ -1,30 +1,36 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Students</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
 
     @include('components.navbar')
 
+    <main class="container">
+
     <h1>Students</h1>
 
     @if(session('success'))
-        <p>{{ session('success') }}</p>
+        <div class="alert-success">{{ session('success') }}</div>
     @endif
 
-    <a href="/students/create">Create Student</a>
-
-    <p>
+    <div class="toolbar">
         <input
             type="search"
+            class="search-input"
             id="student-search"
             placeholder="Search students..."
             aria-label="Search students"
         >
-    </p>
+        <a class="btn btn-primary" href="/students/create">Create Student</a>
+    </div>
 
-    <table border="1" cellpadding="10">
+    <div class="table-wrap">
+    <table>
 
         <thead>
             <tr>
@@ -39,12 +45,15 @@
         <tbody id="student-table-body"></tbody>
 
     </table>
-
-    <div style="margin-top: 10px">
-        <button type="button" id="student-previous" disabled>Previous</button>
-        <span id="student-page" aria-live="polite">Page 1 of 1</span>
-        <button type="button" id="student-next" disabled>Next</button>
     </div>
+
+    <div class="pagination">
+        <button type="button" class="btn btn-secondary" id="student-previous" disabled>Previous</button>
+        <span id="student-page" aria-live="polite">Page 1 of 1</span>
+        <button type="button" class="btn btn-secondary" id="student-next" disabled>Next</button>
+    </div>
+
+    </main>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -93,7 +102,7 @@
                 const students = data && Array.isArray(data.students) ? data.students : [];
 
                 if (students.length === 0) {
-                    studentTableBody.innerHTML = '<tr><td colspan="5">No students found.</td></tr>';
+                    studentTableBody.innerHTML = '<tr class="empty-row"><td colspan="5">No students found.</td></tr>';
                     return;
                 }
 
@@ -105,15 +114,15 @@
                         + '<td>' + escapeHtml(student.name) + '</td>'
                         + '<td>' + escapeHtml(student.email) + '</td>'
                         + '<td>' + escapeHtml(student.phone) + '</td>'
-                        + '<td>'
-                        + '<a href="' + studentsUrl + '/' + studentId + '">View</a>'
-                        + ' | '
-                        + '<a href="' + studentsUrl + '/' + studentId + '/edit">Edit</a>'
+                        + '<td class="actions">'
+                        + '<a class="btn-view" href="' + studentsUrl + '/' + studentId + '">View</a>'
+                        + ' '
+                        + '<a class="btn-edit" href="' + studentsUrl + '/' + studentId + '/edit">Edit</a>'
                         + ' <form action="' + studentsUrl + '/' + studentId + '"'
-                        + ' method="POST" style="display:inline">'
+                        + ' method="POST">'
                         + '<input type="hidden" name="_token" value="' + escapeHtml(csrfToken) + '">'
                         + '<input type="hidden" name="_method" value="DELETE">'
-                        + '<button type="submit">Delete</button>'
+                        + '<button type="submit" class="btn-delete">Delete</button>'
                         + '</form>'
                         + '</td>'
                         + '</tr>';
@@ -169,7 +178,7 @@
                         return;
                     }
 
-                    studentTableBody.innerHTML = '<tr><td colspan="5">Unable to load students. Please try again.</td></tr>';
+                    studentTableBody.innerHTML = '<tr class="empty-row"><td colspan="5">Unable to load students. Please try again.</td></tr>';
                     console.error('Student load error:', error);
                 }
             }
