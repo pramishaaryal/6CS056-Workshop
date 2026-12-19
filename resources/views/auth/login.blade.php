@@ -1,73 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Training Institute</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-</head>
-<body>
-
-    @include('components.navbar')
-
-    <main class="auth-shell">
-        <div class="auth-card">
-            <div class="auth-header">
-                <h1 class="auth-title">Welcome back</h1>
-                <p class="auth-subtitle">Sign in to manage your courses and students.</p>
+<x-layouts.app title="Login - Training Institute">
+    <div class="flex flex-1 items-center justify-center py-6 sm:py-10">
+        <div class="w-full max-w-md rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+            <div class="text-center">
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900">Welcome back</h1>
+                <p class="mt-1 text-sm text-gray-500">Sign in to manage your courses and students.</p>
             </div>
 
-            @if (session('success'))
-                <div class="alert-success">
-                    {{ session('success') }}
-                </div>
-            @endif
+            <div class="mt-6 space-y-4">
+                <x-alert />
 
-            @if ($errors->any())
-                <div class="alert-error">
-                    @foreach ($errors->all() as $error)
-                        <p>{{ $error }}</p>
-                    @endforeach
-                </div>
-            @endif
+                @if ($errors->any())
+                    <div class="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                        @foreach ($errors->all() as $error)
+                            <p>{{ $error }}</p>
+                        @endforeach
+                    </div>
+                @endif
 
-            <form action="{{ route('login') }}" method="POST">
-                @csrf
+                <form action="{{ route('login') }}" method="POST" class="space-y-4">
+                    @csrf
 
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input class="form-control"
+                    <x-form-input
+                        label="Email"
+                        name="email"
                         type="email"
                         id="email"
-                        name="email"
-                        value="{{ old('email') }}"
+                        :value="old('email')"
                         autocomplete="email"
                         required
-                    >
-                </div>
+                    />
 
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input class="form-control"
+                    <x-form-input
+                        label="Password"
+                        name="password"
                         type="password"
                         id="password"
-                        name="password"
                         autocomplete="current-password"
                         required
-                    >
-                </div>
+                    />
 
-                <div class="form-actions">
-                    <button class="btn btn-primary" type="submit">Login</button>
-                </div>
-            </form>
+                    <div class="pt-1">
+                        <button type="submit" class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                            Login
+                        </button>
+                    </div>
+                </form>
 
-            <p class="auth-footer">
-                Don't have an account?
-                <a href="{{ route('register') }}">Register here</a>
-            </p>
+                <p class="text-center text-sm text-gray-500">
+                    Don't have an account?
+                    <a href="{{ route('register') }}" class="font-semibold text-blue-600 hover:text-blue-800 hover:underline">Register here</a>
+                </p>
+            </div>
         </div>
-    </main>
-
-</body>
-</html>
+    </div>
+</x-layouts.app>
