@@ -1,106 +1,76 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
-
-    <h1>Edit Student</h1>
-
-    @if($errors->any())
-        <div>
-            <h3>Please fix the following errors:</h3>
-
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <form
-        action="/students/{{ $student->id }}"
-        method="POST"
-    >
-
-        @csrf
-        @method('PUT')
-
-        <div>
-            <label for="name">Name</label>
-
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="{{ old('name', $student->name) }}"
-            >
+<x-layouts.app title="Edit Student - Training Institute">
+    <div class="mx-auto w-full max-w-2xl">
+        <div class="mb-6">
+            <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Students</p>
+            <h1 class="mt-1 text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl">Edit Student</h1>
+            <p class="mt-2 text-sm text-gray-500">Update the details of this student.</p>
         </div>
 
-        <br>
+        @if ($errors->any())
+            <div class="mb-6 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+                <ul class="list-disc space-y-1 pl-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-        <div>
-            <label for="email">Email</label>
+        <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+            <form action="/students/{{ $student->id }}" method="POST" class="space-y-5">
+                @csrf
+                @method('PUT')
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email', $student->email) }}"
-            >
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <x-form-input
+                        label="Name"
+                        name="name"
+                        type="text"
+                        id="name"
+                        :value="old('name', $student->name)"
+                    />
+
+                    <x-form-input
+                        label="Email"
+                        name="email"
+                        type="email"
+                        id="email"
+                        :value="old('email', $student->email)"
+                    />
+
+                    <x-form-input
+                        label="Phone"
+                        name="phone"
+                        type="text"
+                        id="phone"
+                        :value="old('phone', $student->phone)"
+                    />
+
+                    <x-form-input
+                        label="Date of Birth"
+                        name="date_of_birth"
+                        type="date"
+                        id="date_of_birth"
+                        :value="old('date_of_birth', $student->date_of_birth)"
+                    />
+                </div>
+
+                <x-form-textarea
+                    label="Address"
+                    name="address"
+                    id="address"
+                    :value="old('address', $student->address)"
+                />
+
+                <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-end">
+                    <button type="submit" class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">
+                        Update Student
+                    </button>
+                    <a class="inline-flex w-full items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto" href="/students">
+                        Back to Students
+                    </a>
+                </div>
+            </form>
         </div>
-
-        <br>
-
-        <div>
-            <label for="phone">Phone</label>
-
-            <input
-                type="text"
-                id="phone"
-                name="phone"
-                value="{{ old('phone', $student->phone) }}"
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label for="address">Address</label>
-
-            <textarea
-                id="address"
-                name="address"
-            >{{ old('address', $student->address) }}</textarea>
-        </div>
-
-        <br>
-
-        <div>
-            <label for="date_of_birth">Date of Birth</label>
-
-            <input
-                type="date"
-                id="date_of_birth"
-                name="date_of_birth"
-                value="{{ old('date_of_birth', $student->date_of_birth) }}"
-            >
-        </div>
-
-        <br>
-
-        <button type="submit">
-            Update Student
-        </button>
-
-    </form>
-
-    <br>
-
-    <a href="/students">
-        Back to Students
-    </a>
-
-</body>
-</html>
+    </div>
+</x-layouts.app>
