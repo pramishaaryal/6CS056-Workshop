@@ -17,7 +17,7 @@
         @endif
 
         <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
-            <form action="/students/{{ $student->id }}" method="POST" class="space-y-5">
+            <form action="{{ route('students.update', $student->id) }}" method="POST" class="space-y-5">
                 @csrf
                 @method('PUT')
 
@@ -66,7 +66,7 @@
                     <button type="submit" class="inline-flex w-full items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto">
                         Update Student
                     </button>
-                    <a class="inline-flex w-full items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto" href="/students">
+                    <a class="inline-flex w-full items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:w-auto" href="{{ route('students.index') }}">
                         Back to Students
                     </a>
                 </div>

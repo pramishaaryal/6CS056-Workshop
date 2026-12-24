@@ -7,7 +7,7 @@
                 <p class="mt-2 text-sm text-gray-500">Search and manage everyone enrolled at the institute.</p>
             </div>
             <div class="flex flex-col gap-3 sm:flex-row">
-                <a class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="/students/create">Create Student</a>
+                <a class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2" href="{{ route('students.create') }}">Create Student</a>
             </div>
         </div>
 
@@ -61,7 +61,7 @@
             }
 
             const studentDataUrl = @json(route('students.data'));
-            const studentsUrl = @json(url('/students'));
+            const studentsUrl = @json(route('students.index'));
             const csrfToken = @json(csrf_token());
 
             let currentStudentPage = 1;

@@ -6,7 +6,7 @@
 
 <nav class="ti-navbar sticky top-0 z-50 bg-gray-900 text-white" id="tiNavbar" aria-label="Main navigation">
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <a href="/" class="flex min-w-0 items-center gap-2.5 rounded-md text-white" @if(request()->is('/')) aria-current="page" @endif>
+        <a href="{{ url('/') }}" class="flex min-w-0 items-center gap-2.5 rounded-md text-white" @if(request()->is('/')) aria-current="page" @endif>
             <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white" aria-hidden="true">T</span>
             <span class="truncate text-base font-semibold tracking-tight">Training Institute</span>
         </a>
@@ -28,7 +28,7 @@
 
         <div class="ti-navbar-links hidden w-full flex-col gap-1 border-t border-white/10 pt-3 md:flex md:w-auto md:flex-row md:items-center md:gap-1 md:border-0 md:pt-0" id="tiNavbarMenu">
             <a
-                href="/"
+                href="{{ url('/') }}"
                 class="{{ $linkBase }} {{ request()->is('/') ? $linkActive : $linkInactive }}"
                 @if(request()->is('/')) aria-current="page" @endif
             >Home</a>
